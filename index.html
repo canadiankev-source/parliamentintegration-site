@@ -24,8 +24,8 @@
   header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .mark{width:36px;height:36px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.06em}
-  .brand span{font-weight:600;letter-spacing:.01em;font-size:16px}
+  .logo{display:block;width:min(400px,58vw);height:auto}
+  .flogo{display:block;width:min(320px,80vw);height:auto;margin-bottom:14px}
   nav a{text-decoration:none;font-size:14px;margin-left:30px;color:var(--muted)}
   nav a:hover{color:var(--ink)}
   nav a.btn{color:#fff;background:var(--navy);padding:10px 18px}
@@ -102,6 +102,7 @@
 
   @media (max-width:900px){
     nav a:not(.btn){display:none}
+    .logo{width:min(400px,52vw)}
     .about .wrap,.who .wrap,.contact .wrap{grid-template-columns:1fr;gap:48px}
     .grid{grid-template-columns:1fr 1fr}
     .steps{grid-template-columns:1fr 1fr}
@@ -110,6 +111,8 @@
   }
   @media (max-width:600px){
     .grid,.steps,.stats,form{grid-template-columns:1fr}
+    nav{display:none}
+    .logo{width:86vw}
     form{padding:26px}
     .who li{flex-direction:column;gap:4px}
     .cta.ghost{margin:12px 0 0}
@@ -120,7 +123,7 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top"><div class="mark">PI</div><span>Parliament Integration</span></a>
+    <a class="brand" href="#top"><img src="logo.png" alt="Parliament Integration" class="logo"></a>
     <nav>
       <a href="#about">About</a>
       <a href="#services">Services</a>
@@ -218,11 +221,11 @@
           <div><small>Hours</small>Monday to Friday, 9 am to 6 pm</div>
         </div>
       </div>
-      <form id="form" action="https://formsubmit.co/info@thevancouveritegroup.ca" method="POST">
-        <input type="hidden" name="_subject" value="New enquiry from parliamentintegration.ca">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+      <form id="form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="97fdc854-219b-4437-95b5-e74159d398b7">
+        <input type="hidden" name="subject" value="New enquiry from parliamentintegration.ca">
+        <input type="hidden" name="from_name" value="Parliament Integration website">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
         <div><label for="name">Name</label><input id="name" name="name" required></div>
         <div><label for="company">Company</label><input id="company" name="company"></div>
         <div><label for="email">Email</label><input id="email" name="email" type="email" required></div>
@@ -245,7 +248,7 @@
 
 <footer>
   <div class="wrap">
-    <span>&copy; <span id="y">2026</span> Parliament Integration Inc.</span>
+    <div><img src="logo-white.png" alt="Parliament Integration" class="flogo"><span>&copy; <span id="y">2026</span> Parliament Integration Inc.</span></div>
     <span>409 Granville Street, Suite 325, Vancouver, BC V6C 1T2</span>
   </div>
 </footer>
@@ -257,7 +260,7 @@
     e.preventDefault();
     btn.disabled = true; status.textContent = 'Sending...';
     try {
-      const r = await fetch('https://formsubmit.co/ajax/info@thevancouveritegroup.ca', {
+      const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form)
       });
       const j = await r.json();
