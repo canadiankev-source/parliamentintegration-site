@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parliament Integration Inc.</title>
+<meta name="description" content="Parliament Integration Inc., Vancouver, British Columbia.">
+<style>
+  :root { --ink:#1b1f24; --muted:#6b7280; --line:#e5e7eb; --bg:#fbfaf8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; }
+  body {
+    background:var(--bg); color:var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  main {
+    flex:1; display:flex; flex-direction:column; justify-content:center;
+    width:min(880px, 88vw); margin:0 auto; padding:12vh 0 8vh;
+  }
+  .mark { width:44px; height:44px; border:2px solid var(--ink); display:grid; place-items:center;
+          font-weight:700; letter-spacing:.04em; font-size:15px; margin-bottom:48px; }
+  h1 { font-weight:500; font-size:clamp(36px, 6vw, 64px); line-height:1.05; letter-spacing:-.02em; }
+  .rule { width:64px; height:2px; background:var(--ink); margin:36px 0; }
+  p.lead { font-size:clamp(17px, 2vw, 20px); line-height:1.6; color:var(--muted); max-width:560px; }
+  footer { width:min(880px, 88vw); margin:0 auto; padding:28px 0 36px; border-top:1px solid var(--line);
+           display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+           font-size:13px; color:var(--muted); letter-spacing:.02em; }
+</style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">PI</div>
+    <h1>Parliament<br>Integration Inc.</h1>
+    <div class="rule"></div>
+    <p class="lead">Vancouver, British Columbia, Canada</p>
+  </main>
+  <footer>
+    <span>&copy; <span id="y">2026</span> Parliament Integration Inc.</span>
+    <span>Vancouver, BC</span>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
