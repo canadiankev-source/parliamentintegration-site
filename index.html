@@ -101,8 +101,11 @@
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 
   @media (max-width:900px){
-    nav a:not(.btn){display:none}
-    .logo{width:min(400px,52vw)}
+    header .wrap{flex-direction:column;justify-content:center;height:auto;padding:16px 0 12px;gap:14px}
+    .logo{width:min(400px,86vw);margin:0 auto}
+    nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 22px}
+    nav a{margin-left:0;font-size:14px}
+    nav a.btn{padding:8px 14px}
     .about .wrap,.who .wrap,.contact .wrap{grid-template-columns:1fr;gap:48px}
     .grid{grid-template-columns:1fr 1fr}
     .steps{grid-template-columns:1fr 1fr}
@@ -111,8 +114,6 @@
   }
   @media (max-width:600px){
     .grid,.steps,.stats,form{grid-template-columns:1fr}
-    nav{display:none}
-    .logo{width:86vw}
     form{padding:26px}
     .who li{flex-direction:column;gap:4px}
     .cta.ghost{margin:12px 0 0}
